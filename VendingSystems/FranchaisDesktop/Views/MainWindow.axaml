@@ -1,0 +1,106 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewModels="clr-namespace:FranchaisDesktop.ViewModels"
+        x:Class="FranchaisDesktop.Views.MainWindow"
+        x:DataType="viewModels:MainWindowViewModel"
+        Title="Личный кабинет франчайзера" Height="800" Width="1200">
+    
+    <Design.DataContext>
+        <viewModels:MainWindowViewModel/>
+    </Design.DataContext>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковая панель (скрываемая) -->
+        <Border Grid.Column="0" Background="#2c3e50" Width="{Binding SidebarWidth}">
+            <StackPanel Margin="10">
+                <TextBlock Text="Меню" Foreground="White" FontSize="16" FontWeight="Bold" Margin="0,0,0,20"/>
+                <Button Content="Главная" Height="30" Background="Transparent" Foreground="White" BorderThickness="0"/>
+                <Button Content="Монитор ТА" Height="30" Background="Transparent" Foreground="White" BorderThickness="0" Margin="0,5"/>
+                <Button Content="Детальные отчеты" Height="30" Background="Transparent" Foreground="White" BorderThickness="0" Margin="0,5"/>
+                <Button Content="Учет ТМЦ" Height="30" Background="Transparent" Foreground="White" BorderThickness="0" Margin="0,5"/>
+                <Button Content="Администрирование" Height="30" Background="Transparent" Foreground="White" BorderThickness="0" Margin="0,5"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Основной контент -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель -->
+            <Border Grid.Row="0" Background="#34495e">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Кнопка бургер-меню -->
+                    <Button Grid.Column="0" Content="☰" Background="Transparent" Foreground="White" 
+                            FontSize="16" BorderThickness="0" Margin="10,0"
+                            Command="{Binding ToggleSidebarCommand}"/>
+                    
+                    <TextBlock Grid.Column="1" Text="Личный кабинет. Главная" Foreground="White" FontSize="18" 
+                               VerticalAlignment="Center" Margin="20,0"/>
+                    
+                    <!-- Панель пользователя с меню -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                        
+                        <!-- Выбор языка -->
+                        <ComboBox ItemsSource="{Binding Languages}" 
+                                  SelectedItem="{Binding SelectedLanguage}"
+                                  Width="100" Margin="0,0,15,0">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        
+                        <!-- Кнопка пользователя с именем -->
+                        <Button x:Name="UserMenuButton" Background="Transparent" BorderThickness="0" 
+                                Command="{Binding ToggleUserMenuCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="40" Height="40" Background="LightBlue" CornerRadius="20" 
+                                        VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock Text="ИИ" Foreground="White" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Иванов И.И." Foreground="White" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Контент страницы -->
+            <Border Grid.Row="1" Background="White">
+                <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                           FontSize="24" Foreground="Gray"/>
+            </Border>
+        </Grid>
+
+        <!-- Выпадающее меню пользователя -->
+        <Popup IsOpen="{Binding IsUserMenuOpen}" PlacementTarget="{Binding #UserMenuButton}">
+            <Border Background="White" BorderBrush="#ccc" BorderThickness="1" CornerRadius="5" Padding="0">
+                <StackPanel>
+                    <Button Content="👤 Профиль" Background="Transparent" BorderThickness="0" 
+                            Command="{Binding OpenProfileCommand}" Height="35" Width="150"/>
+                    <Button Content="🔄 Сменить аккаунт" Background="Transparent" BorderThickness="0" 
+                            Command="{Binding SwitchAccountCommand}" Height="35" Width="150"/>
+                    <Separator/>
+                    <Button Content="🚪 Выйти" Background="Transparent" BorderThickness="0" 
+                            Command="{Binding LogoutCommand}" Height="35" Width="150"/>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>
